@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Surprise</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffeff2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 2px solid #ff4d6d;
+            max-width: 90%;
+        }
+        h1 { color: #ff4d6d; }
+        input {
+            padding: 10px;
+            width: 80%;
+            border-radius: 10px;
+            border: 1px solid #ff4d6d;
+            margin-bottom: 15px;
+        }
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        #resultLink {
+            margin-top: 15px;
+            word-break: break-all;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Valentine Surprise! ❤️</h1>
+    <p>Enter your crush's name to create a link:</p>
+    <input type="text" id="crushName" placeholder="Name here...">
+    <br>
+    <button onclick="generateLink()">Get Link 🔗</button>
+    <div id="resultLink"></div>
+</div>
+
+<script>
+    function generateLink() {
+        const name = document.getElementById('crushName').value;
+        if(name) {
+            const currentUrl = window.location.href.split('?')[0];
+            const finalUrl = currentUrl + "?msg=" + encodeURIComponent(name);
+            document.getElementById('resultLink').innerHTML = 
+                `<p>Share this link:</p><a href="${finalUrl}">${finalUrl}</a>`;
+        } else {
+            alert("Please enter a name!");
+        }
+    }
+
+    // Checking if someone opened the shared link
+    const urlParams = new URLSearchParams(window.location.search);
+    const msg = urlParams.get('msg');
+    if (msg) {
+        document.querySelector('.card').innerHTML = `
+            <h1>For You, ${msg}! 💖</h1>
+            <p>You are special! Will you be my Valentine? ✨</p>
+            <p style="font-size: 50px;">🌹</p>
+        `;
+    }
+</script>
+
+</body>
+</html>
